@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Year I Choose Myself</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        paper: '#F4F0EA',
+                        charcoal: '#2C2A29',
+                        sage: '#7A8B7B',
+                        'sage-light': '#E9ECE9',
+                        terracotta: '#C08571',
+                        'terracotta-light': '#F5EAE6',
+                        subtle: '#E8E2D9',
+                        muted: '#6E6862'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C2A29;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Delicate Fade-in Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom subtle checkbox transition */
+        .check-card {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .check-card:hover {
+            border-color: #7A8B7B;
+            transform: translateY(-1px);
+        }
+        .check-card.completed {
+            background-color: #F4F7F4;
+            border-color: #7A8B7B;
+        }
+        .check-card.completed .check-text {
+            text-decoration: line-through;
+            color: #6E6862;
+        }
+        .check-circle {
+            transition: all 0.25s ease;
+        }
+        .check-card.completed .check-circle {
+            background-color: #7A8B7B;
+            border-color: #7A8B7B;
+        }
+
+        /* Accordion Smooth Transition */
+        .pillar-content {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.35s ease;
+        }
+        .pillar-card.collapsed .pillar-content {
+            grid-template-rows: 0fr;
+        }
+        .pillar-inner {
+            overflow: hidden;
+        }
+
+        /* Keepsake Letter Paper Effect */
+        .letter-paper {
+            background-color: #F7F3EC;
+            background-image: radial-gradient(#E8E2D9 0.7px, transparent 0.7px);
+            background-size: 24px 24px;
+            box-shadow: 0 20px 45px -15px rgba(44, 42, 41, 0.06), 0 0 0 1px rgba(232, 226, 217, 0.8);
+        }
+
+        /* Milestone Badge toggle */
+        .milestone-badge {
+            transition: all 0.3s ease;
+        }
+        .milestone-badge.active {
+            background-color: #C08571;
+            color: #FAF8F5;
+            border-color: #C08571;
+        }
+
+        /* 365 Activity Card */
+        .activity-card {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .activity-card:hover {
+            border-color: #7A8B7B;
+            transform: translateY(-1px);
+        }
+        .activity-card.done {
+            background-color: #F4F7F4;
+            border-color: #7A8B7B;
+        }
+        .activity-card.done .activity-text {
+            text-decoration: line-through;
+            color: #6E6862;
+        }
+        .activity-card.done .activity-check {
+            background-color: #7A8B7B;
+            border-color: #7A8B7B;
+        }
+
+        /* Hide scrollbars nicely for horizontal filter rows */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-charcoal">
+
+    <!-- Top Minimalist Navigation -->
+    <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-subtle/70">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="font-serif text-lg sm:text-2xl font-medium tracking-wide text-charcoal whitespace-nowrap">
+                The Year I Choose Myself<span class="text-terracotta">.</span>
+            </a>
+            <nav class="flex items-center gap-1 sm:gap-3 text-xs sm:text-sm font-medium text-muted overflow-x-auto no-scrollbar">
+                <a href="#promises" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:text-charcoal hover:bg-paper transition-colors whitespace-nowrap">Promises</a>
+                <a href="#tracker" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:text-charcoal hover:bg-paper transition-colors whitespace-nowrap">12 Non-Negotiables</a>
+                <a href="#days365" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:text-charcoal hover:bg-paper transition-colors whitespace-nowrap">365 Days</a>
+                <a href="#letter" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:text-charcoal hover:bg-paper transition-colors whitespace-nowrap">Letter</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="top" class="w-full">
+
+        <!-- 1. Hero Section -->
+        <section class="max-w-3xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 text-center">
+            <div class="fade-up">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-paper border border-subtle text-xs uppercase tracking-[0.2em] text-muted mb-8">
+                    January 1, 2027 &bull; New Year's Resolution
+                </span>
+                <h1 class="font-serif text-4xl sm:text-6xl font-medium leading-[1.15] text-charcoal mb-4">
+                    The Year I Choose Myself
+                </h1>
+                <p class="font-serif italic text-2xl sm:text-3xl text-terracotta mb-12">
+                    My 2027 New Year's Resolution
+                </p>
+            </div>
+
+            <div class="fade-up space-y-6 text-base sm:text-lg leading-relaxed text-charcoal/85 font-light max-w-2xl mx-auto text-left sm:text-center">
+                <p>
+                    This year, I don't want to become a completely different person. I want to become a better, healthier, calmer and more independent version of myself.
+                </p>
+                <p>
+                    I have spent too much time worrying about things I cannot control, waiting for people who may or may not show up, questioning my worth, and allowing my emotions to consume me. I have postponed my own happiness while hoping that certain people, situations and circumstances would change.
+                </p>
+                <p class="font-serif text-xl sm:text-2xl text-charcoal pt-2">
+                    In 2027, I want things to be different.
+                </p>
+                <p class="italic text-muted">
+                    Not because I want to stop loving people, but because I want to learn how to love without losing myself.
+                </p>
+                <p class="text-sm uppercase tracking-[0.15em] text-sage font-medium pt-4">
+                    Here are my promises to myself.
+                </p>
+            </div>
+
+            <!-- Quick Navigation Pills -->
+            <div class="fade-up flex flex-wrap items-center justify-center gap-3 mt-12">
+                <a href="#promises" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-sm font-medium hover:bg-charcoal/90 transition-all shadow-sm">
+                    Read the 7 Pillars
+                </a>
+                <a href="#tracker" class="px-5 py-2.5 rounded-full bg-white border border-subtle text-charcoal text-sm font-medium hover:border-sage hover:text-sage transition-all">
+                    12 Non-Negotiables
+                </a>
+                <a href="#days365" class="px-5 py-2.5 rounded-full bg-white border border-subtle text-charcoal text-sm font-medium hover:border-sage hover:text-sage transition-all">
+                    365 Daily Activities
+                </a>
+                <a href="#letter" class="px-5 py-2.5 rounded-full bg-white border border-subtle text-charcoal text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all">
+                    Letter to Myself
+                </a>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="max-w-4xl mx-auto px-8">
+            <div class="h-px bg-subtle w-full"></div>
+        </div>
+
+        <!-- 2. The 7 Pillars of Promises -->
+        <section id="promises" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium">The Foundation</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-3">
+                    Seven Pillars of Becoming
+                </h2>
+                <p class="text-muted text-sm sm:text-base mt-3 font-light">
+                    Tap any pillar to gently fold or unfold your promises.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 sm:gap-8">
+
+                <!-- Pillar 1: Emotional Growth -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium">01 &bull; Emotional growth</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will stop abandoning myself.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop chasing people for attention, affection and reassurance.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will not let someone's absence determine my worth or the quality of my day.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will learn to sit with uncomfortable emotions without letting them control my decisions.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop romanticising inconsistency and confusing emotional suffering with love.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will learn to communicate my needs without begging someone to fulfil them.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop checking my phone repeatedly, waiting for a particular person's message.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will allow myself to miss people without reaching out every time.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop making someone's availability the centre of my life.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will journal, cry when necessary, reflect and heal instead of suppressing everything.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will remember that I deserve consistency, affection, respect and emotional security.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pillar 2: Education and Career -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-sage font-medium">02 &bull; Education and career</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will build a future I am proud of.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will take my academic life seriously and <strong>secure a 3.8 CGPA on average</strong>.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will improve my knowledge of economics beyond textbooks and examinations.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will prepare diligently for <strong>CA (Chartered Accountancy)</strong>.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will learn practical skills such as Python, Excel, data analysis and research methodology.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will work on at least two meaningful economic projects that I can showcase in my portfolio.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will develop a strong academic and professional CV.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will explore scholarships and higher education opportunities abroad.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will polish my English, particularly academic writing and communication.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will stop underestimating my potential.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will build something meaningful instead of merely collecting certificates.</span></li>
+                            </ul>
+                            <p class="mt-6 p-4 rounded-2xl bg-sage-light/60 border border-sage/20 font-serif italic text-lg text-charcoal">
+                                "My goal is to become someone who has the knowledge, skills and confidence to compete internationally."
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pillar 3: Physical Health -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium">03 &bull; Physical health</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will take care of the body that carries me.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will maintain a consistent sleeping schedule.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will eat nutritious meals, even when I am cooking for myself.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will prioritise affordable sources of protein and vegetables.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will drink enough water.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will exercise regularly, even if it is just walking.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will take unexplained physical symptoms seriously rather than automatically attributing everything to anxiety.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will develop a sustainable skincare and haircare routine.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop neglecting my physical needs when I am emotionally distressed.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pillar 4: Financial Independence -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-sage font-medium">04 &bull; Financial independence</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will become more responsible with money.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will track my monthly expenses.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will develop a habit of saving, even if the amount is small.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will distinguish between what I need and what I temporarily want.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will learn about personal finance and responsible investing.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will explore opportunities to earn through my skills.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will invest in education, knowledge and experiences that contribute to my future.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pillar 5: Personal Development -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium">05 &bull; Personal development</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will make my own life interesting.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will read more books.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will learn new things out of curiosity, not just for academic purposes.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will spend time cooking meals I enjoy.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will explore creative hobbies.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will take pictures, document memories and appreciate ordinary days.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will spend more time outside my room.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will develop the <strong>confidence</strong> to enjoy my own company and trust my own voice.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop waiting for someone to accompany me before doing things I want to do.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will make my life feel worth living independently of my relationship status.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pillar 6: Relationships -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-sage font-medium">06 &bull; Relationships</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will choose reciprocity.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will invest in people who also make an effort to maintain relationships with me.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will stop making excuses for repeated emotional neglect.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will establish boundaries without feeling guilty.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will not sacrifice my dignity to keep someone in my life.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will learn that loving someone does not mean tolerating everything.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will make room for friendships, family and meaningful connections.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-sage mt-1.5 text-[10px]">●</span><span>I will never intentionally make someone feel the way I have felt when I was ignored or neglected.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pillar 7: Relationship with Myself -->
+                <article class="pillar-card fade-up bg-white rounded-3xl border border-subtle p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+                    <button type="button" onclick="togglePillar(this)" class="w-full flex items-start justify-between gap-4 text-left focus:outline-none">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium">07 &bull; My relationship with myself</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
+                                I will become my own safe place.
+                            </h3>
+                        </div>
+                        <span class="toggle-icon shrink-0 w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted text-lg transition-transform duration-300">−</span>
+                    </button>
+                    <div class="pillar-content">
+                        <div class="pillar-inner">
+                            <ul class="mt-6 pt-6 border-t border-subtle/60 space-y-3.5 text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop speaking negatively about myself and nurture quiet <strong>confidence</strong>.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will not compare my progress with someone else's timeline.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will celebrate small achievements.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will forgive myself for the decisions I made when I didn't know better.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will stop punishing myself for being emotional.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will learn to enjoy peaceful days without anticipating something going wrong.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will become comfortable saying no.</span></li>
+                                <li class="flex items-start gap-3"><span class="text-terracotta mt-1.5 text-[10px]">●</span><span>I will give myself the patience and understanding I keep hoping to receive from others.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 3. Interactive 12 Non-Negotiable Promises Tracker -->
+        <section id="tracker" class="bg-paper/60 border-y border-subtle py-20 sm:py-28">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-12 fade-up">
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">My commitment tracker</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-3">
+                        My 12 non-negotiable promises for 2027
+                    </h2>
+                    <div class="mt-6 flex flex-col items-center gap-3">
+                        <span id="tracker-counter" class="text-sm font-medium text-sage tracking-wide">0/12 completed</span>
+                        <div class="w-full max-w-md h-2 bg-subtle rounded-full overflow-hidden">
+                            <div id="tracker-progress" class="h-full bg-sage rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12 Promises Checklist Grid -->
+                <div id="promises-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 fade-up">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+                <!-- Reset Button & Bonus Milestones -->
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 fade-up">
+                    <p class="text-xs text-muted italic">Your progress is gently saved in this browser.</p>
+                    <button type="button" onclick="openResetModal()" class="px-4 py-2 rounded-full border border-subtle bg-white text-xs font-medium text-muted hover:text-terracotta hover:border-terracotta transition-colors">
+                        Reset tracker
+                    </button>
+                </div>
+
+                <!-- Bonus 2027 Focus Milestones Strip -->
+                <div class="mt-14 pt-10 border-t border-subtle/80 fade-up">
+                    <div class="text-center mb-6">
+                        <span class="text-xs uppercase tracking-[0.18em] text-muted font-medium">2027 Personal Focus Milestones</span>
+                        <p class="text-xs text-muted mt-1">Tap a milestone to mark your focus</p>
+                    </div>
+                    <div id="milestones-strip" class="flex flex-wrap items-center justify-center gap-3">
+                        <!-- Populated via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 NEW: 365 Days of Becoming — Daily Activity Challenge -->
+        <section id="days365" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+            <div class="text-center max-w-2xl mx-auto mb-12 fade-up">
+                <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium">One small step every day</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-3">
+                    365 Days of Becoming
+                </h2>
+                <p class="text-muted text-sm sm:text-base mt-3 font-light">
+                    365 unique, thoughtful daily activities from January 1 to December 31, 2027—tailored to your emotional peace, career goals, health, finances, and solo joy.
+                </p>
+
+                <!-- 365 Progress Bar -->
+                <div class="mt-6 flex flex-col items-center gap-2.5">
+                    <span id="days-counter" class="text-sm font-medium text-sage tracking-wide">0 / 365 days completed</span>
+                    <div class="w-full max-w-md h-2 bg-subtle rounded-full overflow-hidden">
+                        <div id="days-progress" class="h-full bg-sage rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Activity Spotlight Card -->
+            <div id="spotlight-card" class="fade-up mb-10 rounded-3xl bg-white border border-terracotta/40 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="spotlight-badge" class="px-3 py-1 rounded-full bg-terracotta-light text-terracotta text-xs font-medium uppercase tracking-wider">Today's Activity</span>
+                            <span id="spotlight-date" class="text-xs text-muted font-medium">Day 1 &bull; Jan 1, 2027</span>
+                            <span id="spotlight-cat" class="px-2.5 py-0.5 rounded-full bg-sage-light text-sage text-xs font-medium">Emotional</span>
+                        </div>
+                        <p id="spotlight-text" class="font-serif text-2xl sm:text-3xl text-charcoal leading-snug pt-1">
+                            Loading today's activity...
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                        <button type="button" id="spotlight-complete-btn" onclick="toggleSpotlightComplete()" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs sm:text-sm font-medium hover:bg-charcoal/90 transition-colors whitespace-nowrap">
+                            Mark Complete
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="jumpToDay1()" class="px-3 py-1.5 rounded-full border border-subtle text-xs text-muted hover:text-charcoal hover:bg-paper transition-colors">Day 1</button>
+                            <button type="button" onclick="jumpToRandomDay()" class="px-3 py-1.5 rounded-full border border-subtle text-xs text-muted hover:text-charcoal hover:bg-paper transition-colors">Random Day</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters & Search Bar -->
+            <div class="fade-up space-y-4 mb-8">
+                <!-- Search Input -->
+                <div class="relative max-w-md mx-auto">
+                    <input
+                        id="activity-search"
+                        type="text"
+                        oninput="handleActivitySearch(this.value)"
+                        placeholder="Search by keyword or day number (e.g. Python, walk, 42)..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-subtle text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:border-sage transition-colors"
+                    >
+                    <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                    </svg>
+                </div>
+
+                <!-- Month Filter Tabs -->
+                <div id="month-filters" class="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+                <!-- Category Filter Chips -->
+                <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Filtered Count Info -->
+            <div class="flex items-center justify-between text-xs text-muted mb-4 px-1">
+                <span id="filtered-count">Showing 31 activities</span>
+                <button type="button" onclick="resetActivityFilters()" class="hover:text-terracotta transition-colors underline underline-offset-2">Show all</button>
+            </div>
+
+            <!-- 365 Activities Grid -->
+            <div id="activities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Populated via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="max-w-4xl mx-auto px-8">
+            <div class="h-px bg-subtle w-full"></div>
+        </div>
+
+        <!-- 4. A Letter to Myself on January 1, 2027 -->
+        <section id="letter" class="max-w-3xl mx-auto px-5 sm:px-8 py-24 sm:py-32">
+            <div class="letter-paper rounded-[2rem] p-8 sm:p-14 md:p-16 fade-up relative">
+                <div class="text-center mb-10 pb-6 border-b border-subtle/80">
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Keepsake</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mt-2">
+                        A letter to myself on January 1, 2027
+                    </h2>
+                </div>
+
+                <div class="font-serif text-lg sm:text-xl leading-[1.85] text-charcoal/90 space-y-5">
+                    <p class="italic text-2xl text-charcoal mb-6">Dear me,</p>
+
+                    <p>I hope this is the year you finally experience the kind of peace you have been searching for.</p>
+
+                    <p>I hope you stop waking up with a heavy heart. I hope you no longer spend hours wondering why someone isn't talking to you, whether you matter to them, or whether you are asking for too much.</p>
+
+                    <p>I hope you understand that your life is so much bigger than one person, one relationship, one disappointment or one difficult chapter.</p>
+
+                    <p>I hope you become academically stronger, financially wiser, physically healthier and emotionally more mature.</p>
+
+                    <p>I hope you get closer to studying abroad. I hope you build projects that make you proud. I hope you discover talents you haven't explored yet. I hope you cook delicious meals for yourself, buy yourself little things, visit new places and create memories that have nothing to do with anyone else's presence.</p>
+
+                    <p>I hope you become someone who doesn't need constant reassurance to feel loved or constant validation to feel worthy.</p>
+
+                    <p>And most importantly, I hope you don't become emotionally unavailable just because someone made you feel unwanted. Don't let painful experiences turn you into someone who cannot appreciate genuine love.</p>
+
+                    <p class="text-terracotta font-medium">
+                        Stay soft, but develop boundaries. Stay loving, but develop standards. Stay ambitious, but be patient with yourself.
+                    </p>
+
+                    <p>You don't have to achieve everything this year. You just have to stop giving up on yourself.</p>
+
+                    <p class="italic">Let 2027 be the year you build a life you don't constantly need an escape from.</p>
+
+                    <p class="pt-6 text-right text-2xl italic text-charcoal">
+                        With love, Me.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Closing Manifesto / Footer -->
+        <footer class="bg-charcoal text-alabaster py-24 sm:py-32 px-5 sm:px-8 text-center">
+            <div class="max-w-3xl mx-auto space-y-6 fade-up">
+                <div class="font-serif text-6xl sm:text-8xl font-medium text-terracotta tracking-tight">
+                    2027
+                </div>
+                <p class="font-serif italic text-2xl sm:text-4xl text-alabaster/95 pb-4">
+                    My year of becoming.
+                </p>
+
+                <div class="space-y-2.5 text-sm sm:text-base uppercase tracking-[0.18em] text-alabaster/80 font-light py-6 border-y border-alabaster/15">
+                    <p>Less attachment. More ambition.</p>
+                    <p>Less overthinking. More living.</p>
+                    <p>Less waiting. More creating.</p>
+                    <p>Less self-doubt. More self-respect.</p>
+                </div>
+
+                <p class="font-serif text-2xl sm:text-3xl text-alabaster pt-4">
+                    I'm not leaving myself behind this year.
+                </p>
+
+                <div class="max-w-xl mx-auto pt-8 text-sm sm:text-base leading-relaxed text-alabaster/70 font-light">
+                    <p>
+                        One thing I want you to remember: You don't need to become less emotional, less loving or less sensitive to have a beautiful life. You need to learn to give yourself the same love, attention and consideration that you so freely give to others.
+                    </p>
+                </div>
+
+                <p class="font-serif text-xl sm:text-2xl text-terracotta pt-8">
+                    Happy New Year. ❤️
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Subtle Custom Reset Confirmation Modal (No native confirm/alert) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-sm p-4">
+        <div class="bg-alabaster border border-subtle rounded-3xl max-w-sm w-full p-7 shadow-xl text-center">
+            <h3 class="font-serif text-2xl font-medium text-charcoal mb-2">Start fresh?</h3>
+            <p class="text-sm text-muted font-light mb-6">
+                This will clear all 12 checked promises so you can begin again.
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button type="button" onclick="closeResetModal()" class="px-5 py-2.5 rounded-full border border-subtle text-sm font-medium text-charcoal hover:bg-paper transition-colors">
+                    Cancel
+                </button>
+                <button type="button" onclick="confirmReset()" class="px-5 py-2.5 rounded-full bg-terracotta text-alabaster text-sm font-medium hover:bg-terracotta/90 transition-colors">
+                    Reset tracker
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data: 12 Non-Negotiable Promises ---
+        const nonNegotiables = [
+            "I will not chase anyone who repeatedly makes me feel unwanted.",
+            "I will study or learn something useful every single day.",
+            "I will work towards my dream of studying abroad.",
+            "I will complete at least two practical economics projects.",
+            "I will save a portion of whatever money I receive.",
+            "I will maintain a healthier sleeping and eating routine.",
+            "I will exercise or walk regularly.",
+            "I will read at least 12 books this year.",
+            "I will journal and reflect on my emotions.",
+            "I will stop postponing my happiness.",
+            "I will build meaningful relationships based on mutual effort.",
+            "I will never make myself smaller to be easier for someone to love."
+        ];
+
+        const bonusMilestones = [
+            "3.8 CGPA Average",
+            "CA Preparation",
+            "Polish English",
+            "Build Confidence"
+        ];
+
+        const STORAGE_KEY_PROMISES = 'resolutions_2027_promises';
+        const STORAGE_KEY_MILESTONES = 'resolutions_2027_milestones';
+        const STORAGE_KEY_DAYS = 'resolutions_2027_days365';
+
+        // Load saved state safely
+        function getSavedArray(key, length) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length === length) return parsed;
+                }
+            } catch (e) {
+                console.warn('Could not read localStorage', e);
+            }
+            return new Array(length).fill(false);
+        }
+
+        let promiseStates = getSavedArray(STORAGE_KEY_PROMISES, nonNegotiables.length);
+        let milestoneStates = getSavedArray(STORAGE_KEY_MILESTONES, bonusMilestones.length);
+
+        // Render the 12 Non-Negotiable Promises
+        function renderPromises() {
+            const container = document.getElementById('promises-list');
+            container.innerHTML = '';
+
+            nonNegotiables.forEach((text, index) => {
+                const isDone = promiseStates[index];
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `check-card w-full text-left flex items-start gap-4 p-5 rounded-2xl bg-white border border-subtle shadow-sm focus:outline-none ${isDone ? 'completed' : ''}`;
+                card.onclick = () => togglePromise(index);
+
+                card.innerHTML = `
+                    <span class="check-circle shrink-0 w-6 h-6 mt-0.5 rounded-full border-2 border-subtle flex items-center justify-center">
+                        ${isDone ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </span>
+                    <span class="check-text text-sm sm:text-base leading-snug text-charcoal/90 font-light">
+                        ${text}
+                    </span>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        // Toggle single promise
+        function togglePromise(index) {
+            promiseStates[index] = !promiseStates[index];
+            try {
+                localStorage.setItem(STORAGE_KEY_PROMISES, JSON.stringify(promiseStates));
+            } catch (e) {}
+            renderPromises();
+        }
+
+        // Update counter and progress bar
+        function updateProgress() {
+            const count = promiseStates.filter(Boolean).length;
+            const total = nonNegotiables.length;
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('tracker-counter').textContent = `${count}/${total} completed`;
+            document.getElementById('tracker-progress').style.width = `${pct}%`;
+        }
+
+        // Render Bonus Milestones
+        function renderMilestones() {
+            const container = document.getElementById('milestones-strip');
+            container.innerHTML = '';
+
+            bonusMilestones.forEach((label, index) => {
+                const active = milestoneStates[index];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `milestone-badge px-4 py-2 rounded-full border text-xs sm:text-sm font-medium focus:outline-none ${
+                    active ? 'active shadow-sm' : 'bg-white border-subtle text-charcoal/80 hover:border-terracotta'
+                }`;
+                btn.onclick = () => toggleMilestone(index);
+                btn.innerHTML = `${active ? '✓ ' : ''}${label}`;
+                container.appendChild(btn);
+            });
+        }
+
+        function toggleMilestone(index) {
+            milestoneStates[index] = !milestoneStates[index];
+            try {
+                localStorage.setItem(STORAGE_KEY_MILESTONES, JSON.stringify(milestoneStates));
+            } catch (e) {}
+            renderMilestones();
+        }
+
+        // Pillar Accordion Toggle
+        function togglePillar(button) {
+            const card = button.closest('.pillar-card');
+            const icon = button.querySelector('.toggle-icon');
+            const isCollapsed = card.classList.toggle('collapsed');
+            icon.textContent = isCollapsed ? '+' : '−';
+        }
+
+        // Custom Modal Controls
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            promiseStates = new Array(nonNegotiables.length).fill(false);
+            try {
+                localStorage.setItem(STORAGE_KEY_PROMISES, JSON.stringify(promiseStates));
+            } catch (e) {}
+            renderPromises();
+            closeResetModal();
+        }
+
+        // Scroll Reveal Observer
+        function initScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-up');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+                elements.forEach(el => observer.observe(el));
+            } else {
+                elements.forEach(el => el.classList.add('visible'));
+            }
+        }
+
+        // ============================================================
+        // 365 DAYS OF BECOMING — DAILY ACTIVITY CHALLENGE (2027)
+        // ============================================================
+        const MONTHS_2027 = [
+            { name: 'Jan', days: 31 },
+            { name: 'Feb', days: 28 },
+            { name: 'Mar', days: 31 },
+            { name: 'Apr', days: 30 },
+            { name: 'May', days: 31 },
+            { name: 'Jun', days: 30 },
+            { name: 'Jul', days: 31 },
+            { name: 'Aug', days: 31 },
+            { name: 'Sep', days: 30 },
+            { name: 'Oct', days: 31 },
+            { name: 'Nov', days: 30 },
+            { name: 'Dec', days: 31 }
+        ];
+
+        const CATEGORIES = ['All', 'Emotional', 'Study & Career', 'Health', 'Finance', 'Solo Joy', 'Relationships'];
+
+        const CATEGORY_STYLES = {
+            'Emotional': 'bg-terracotta-light text-terracotta',
+            'Study & Career': 'bg-sage-light text-sage',
+            'Health': 'bg-[#EDF2EE] text-[#5B705D]',
+            'Finance': 'bg-[#F4EFE6] text-[#8A7248]',
+            'Solo Joy': 'bg-[#F2EDF2] text-[#7A5E7A]',
+            'Relationships': 'bg-[#F7EBE6] text-[#A86A54]'
+        };
+
+        // 365 Unique, Curated Activities grouped by category
+        const POOL_EMOTIONAL = [
+            "Write a 1-page letter forgiving yourself for a mistake you made when you didn't know better.",
+            "Do a 2-hour phone detox—no checking messages or waiting for replies.",
+            "List 5 things you love about your personality that have nothing to do with how others treat you.",
+            "Sit quietly with an uncomfortable emotion for 10 minutes and journal what it is trying to teach you.",
+            "Practice saying 'no' politely to one small request that drains your energy.",
+            "Unfollow or mute 3 social media accounts that make you compare your timeline to others.",
+            "Write down 3 emotional needs you have and remind yourself they are completely valid.",
+            "Spend 15 minutes journaling about a peaceful day without anticipating anything going wrong.",
+            "Delete one old chat thread or photo that keeps you anchored to the past.",
+            "Write a boundary you will uphold this month and why it protects your peace.",
+            "Replace one self-critical thought today with how you would speak to a close friend.",
+            "Celebrate one tiny win from this week by writing it in a 'Proud of Me' list.",
+            "Allow yourself to cry or sigh deeply if you feel heavy—release it instead of suppressing it.",
+            "Practice delaying your urge to text someone you miss by waiting 24 hours.",
+            "Write down 10 qualities of the kind of emotional security you deserve.",
+            "Spend an evening listening to calm music with zero distractions or multitasking.",
+            "Reflect on one situation you cannot control and symbolically write it down to let it go.",
+            "List 5 times you survived a difficult day when you thought you couldn't.",
+            "Notice how many times you check your phone out of habit today—pause before unlocking it.",
+            "Write an affirmation about your worth that feels believable and repeat it 3 times.",
+            "Remind yourself: missing someone does not mean you need to chase them.",
+            "Journal about the difference between love and emotional suffering.",
+            "Give yourself permission to rest completely for 30 minutes without guilt.",
+            "Write down 3 things that made you feel safe and grounded this week.",
+            "Reflect on how you've grown emotionally over the past 6 months.",
+            "Practice speaking aloud with steady posture for 2 minutes to build quiet confidence.",
+            "Write a 'Stop Waiting For' list of 5 things you'll do for yourself right now.",
+            "Do a gentle body scan before bed and thank yourself for carrying you through the day.",
+            "Remind yourself that inconsistency is not romance—write down what consistency looks like.",
+            "Journal 3 things you are grateful for about your present life today.",
+            "Write a note to your future self six months from now.",
+            "Practice pausing for 10 seconds before reacting when something upsets you.",
+            "Forgive yourself for one thing you've been replaying in your head this week.",
+            "Write down 5 ways you can become your own safe place on hard days.",
+            "Spend 20 minutes outside in silence observing the sky and your breath.",
+            "List 3 non-negotiable standards you hold for how you allow others to treat you.",
+            "Notice when you shrink yourself to be 'easy to love'—choose to take up space instead.",
+            "Write down the biggest lesson a painful chapter taught you.",
+            "Create a 3-song 'Ground Me' playlist for anxious days.",
+            "Journal about what 'choosing myself' actually looked like for you this week.",
+            "Stop over-explaining your decisions once today; let a simple answer be enough.",
+            "Write a list of 5 moments where you felt genuinely calm and content.",
+            "Practice accepting a compliment today with a simple, warm 'thank you'.",
+            "Write down one fear about the future and one realistic step to ease it.",
+            "Disconnect from your phone 45 minutes before sleep tonight.",
+            "Reflect on one habit that drains your peace and replace it with a softer alternative.",
+            "Write down 3 adjectives describing the calmer, stronger person you are becoming.",
+            "Give yourself credit for showing up even on days you felt low.",
+            "Take 10 slow belly breaths whenever you feel your heart racing today.",
+            "Remind yourself: you are not asking for too much by wanting respect and effort.",
+            "Write down 5 small joys that have nothing to do with anyone else's availability.",
+            "Review your 12 non-negotiable promises and notice which one you've honored most.",
+            "Journal about a day you felt truly proud of your resilience.",
+            "Let go of the urge to check who viewed your story or status today.",
+            "Write a quick note thanking yourself for not giving up on hard days.",
+            "Spend 15 minutes doing absolutely nothing—just daydreaming peacefully.",
+            "List 3 things you will no longer apologize for.",
+            "Reflect on what emotional maturity means to you right now.",
+            "Close your eyes and visualize your most peaceful morning routine in 2028.",
+            "Write down one kind thing you did for yourself today.",
+            "Promise yourself that today, your mood belongs only to you."
+        ];
+
+        const POOL_STUDY = [
+            "Read one English editorial article and summarize its main argument in 3 sentences.",
+            "Learn and practice 5 useful Excel keyboard shortcuts until they feel natural.",
+            "Write a 10-line Python script to calculate the average of a list of numbers.",
+            "Review one core CA accounting concept and explain it aloud in simple words.",
+            "Explore one real-world economic chart (inflation, GDP, or unemployment) and note one insight.",
+            "Research one international scholarship program and bookmark its eligibility criteria.",
+            "Learn 5 advanced academic English transition words and use them in sentences.",
+            "Revise one chapter summary from your economics syllabus to stay ahead for a 3.8 CGPA.",
+            "Spend 30 minutes practicing CA journal entries or ledger problems.",
+            "Watch a 15-minute video on data visualization best practices in Excel or Python.",
+            "Brainstorm 2 potential topics for your economics portfolio projects.",
+            "Update one section of your academic and professional CV.",
+            "Practice speaking in English for 3 minutes aloud summarizing your favorite topic.",
+            "Learn how to use Pivot Tables (or practice one new feature) in Excel.",
+            "Write a simple Python loop that analyzes a small list of monthly expenses.",
+            "Read 10 pages of an economics article or paper beyond your textbook.",
+            "Review one past CA exam question and break down how to approach it.",
+            "Research 1 university abroad known for strong economics or finance programs.",
+            "Rewrite one casual paragraph into polished, formal academic English.",
+            "Spend 45 minutes in deep focus (no phone) studying for your upcoming exams.",
+            "Learn the basics of pandas DataFrames in Python by reading a quick tutorial.",
+            "Sketch an outline for your first economics portfolio project.",
+            "Practice one Excel lookup formula (VLOOKUP or XLOOKUP) with sample data.",
+            "Write down 3 key takeaways from today's economics lecture or reading.",
+            "Spend 20 minutes reviewing CA taxation, auditing, or business law notes.",
+            "Check the IELTS or TOEFL academic writing rubric to understand high-band essays.",
+            "Listen to 15 minutes of an economics or global affairs podcast in English.",
+            "Clean up and organize your digital study folders and notes.",
+            "Find a free public dataset (e.g., World Bank) and inspect its columns.",
+            "Write a concise 200-word academic paragraph with a clear topic sentence.",
+            "Review your CGPA target and calculate what grades you need this semester.",
+            "Create a study timetable for the upcoming week with realistic breaks.",
+            "Learn how to create a clean bar or line chart in Excel with proper labels.",
+            "Practice fixing 3 common grammar or punctuation mistakes in your writing.",
+            "Spend 30 minutes solving practice MCQs for CA preparation.",
+            "Read a professor's bio at a university abroad that inspires your research interests.",
+            "Explore one research methodology concept (e.g., regression, sampling, or correlation).",
+            "Write a short LinkedIn-style bio describing your economics skills and goals.",
+            "Practice using 'if/else' statements in Python with a practical finance example.",
+            "Review your lecture notes from last week and turn them into 5 flashcards.",
+            "Read about a recent Nobel Prize-winning economist's core idea.",
+            "Draft a clean cover letter template for future internships or scholarships.",
+            "Practice typing a 250-word English essay draft in 25 minutes.",
+            "Spend 30 minutes reviewing financial ratios for CA and economics.",
+            "Clean one small messy dataset in Excel (remove blanks, fix formatting).",
+            "Watch a short tutorial on how to write a strong Statement of Purpose (SOP).",
+            "Document one skill you learned this month on your CV or portfolio tracker.",
+            "Read an op-ed about a global economic trend and write your honest opinion.",
+            "Practice mental math or quick percentage calculations for 10 minutes.",
+            "Spend 40 minutes studying the topic you've been procrastinating on most.",
+            "Learn 1 new Python library concept (like matplotlib for simple plotting).",
+            "Review one CA standard or principle and write a 3-bullet cheat sheet.",
+            "Write down 3 questions you have about studying abroad to research later.",
+            "Record a 1-minute voice note speaking English on your phone to track confidence.",
+            "Create a clean slide summarizing one economic concept as if teaching a friend.",
+            "Verify one footnote or citation style (APA/MLA) for academic writing.",
+            "Review a mock exam question paper to notice repeating patterns.",
+            "Read a short biography of someone who built an international career in economics.",
+            "Organize your desk so tomorrow's study session feels inviting and calm.",
+            "Spend 20 minutes plotting a simple chart in Python or Excel.",
+            "Reflect on how much smarter and more capable you are today than on Jan 1."
+        ];
+
+        const POOL_HEALTH = [
+            "Go for a mindful 30-minute walk outdoors without checking your phone.",
+            "Drink 8 full glasses of water spaced steadily throughout the day.",
+            "Cook a balanced meal featuring an affordable source of protein (eggs, lentils, or chicken) and vegetables.",
+            "Go to bed 30 minutes earlier than usual tonight.",
+            "Do a gentle 15-minute full-body stretching routine.",
+            "Complete your full skincare routine slowly tonight as an act of care.",
+            "Oil your hair or do a nourishing haircare ritual today.",
+            "Eat a wholesome breakfast with protein instead of skipping it.",
+            "Take a 20-minute afternoon walk right after sitting for a long study block.",
+            "Replace one sugary drink today with plain water or lemon water.",
+            "Practice 5 minutes of deep breathing to release neck and shoulder tension.",
+            "Check your posture every hour today and gently relax your shoulders.",
+            "Swap one processed snack for a piece of fresh fruit or a handful of nuts.",
+            "Sleep without your phone within arm's reach tonight.",
+            "Try 15 minutes of beginner yoga or mobility exercises.",
+            "Prep one healthy lunch for tomorrow so you don't neglect meals when busy.",
+            "Spend 15 minutes in morning sunlight to reset your sleep rhythm.",
+            "Wash your pillowcase and bedsheets for better skin and restful sleep.",
+            "Drink a warm cup of herbal tea or green tea in the afternoon.",
+            "Track any unexplained physical symptom honestly in a health note instead of ignoring it.",
+            "Take a refreshing shower and moisturize your body thoroughly.",
+            "Walk an extra 2,000 steps today—take the stairs or stroll around the block.",
+            "Eat dinner at least 2 hours before bedtime tonight.",
+            "Cut down caffeine after 3:00 PM for deeper sleep quality.",
+            "Do 10 minutes of light core or bodyweight exercises at home.",
+            "Have a completely screen-free meal today—actually taste your food.",
+            "Exfoliate gently or do a simple clay/hydrating face mask.",
+            "Write down your bedtime and wake-up time goal for the week.",
+            "Add an extra serving of leafy greens or colorful vegetables to your plate.",
+            "Rest your eyes with the 20-20-20 rule during every study session today.",
+            "Do a slow evening walk while listening to your favorite playlist.",
+            "Make a warm, comforting bowl of lentil soup or khichuri packed with veggies.",
+            "Drink a glass of water immediately after waking up today.",
+            "Brush, floss, and do your night skincare without rushing.",
+            "Stretch your hips and lower back for 10 minutes after studying.",
+            "Take a short 20-minute power nap if your body genuinely asks for rest.",
+            "Trim your nails and tidy up your personal grooming essentials.",
+            "Notice how your body feels when you're stressed and unclench your jaw.",
+            "Enjoy a brisk 25-minute walk to clear your head.",
+            "Eat two different colors of vegetables today.",
+            "Air out your room for 30 minutes to let fresh air circulate.",
+            "Try a simple homemade protein-rich smoothie or egg toast.",
+            "Go outside just to feel the evening breeze for 10 minutes.",
+            "Keep a water bottle directly on your study desk all day.",
+            "Do a gentle scalp massage for 5 minutes to relieve tension.",
+            "Avoid lying in bed while scrolling for the first 20 minutes of your morning.",
+            "Write down one doctor's checkup or health test you want to schedule if needed.",
+            "Dance around your room to 3 upbeat songs for joyful cardio.",
+            "Eat slowly and chew well—give your digestion some kindness.",
+            "Clean your makeup brushes, comb, or water bottle thoroughly.",
+            "Walk outdoors right before sunset and watch the light change.",
+            "Make sure you get at least 7–8 hours of sleep tonight.",
+            "Take a pause during heavy emotions to drink water and eat something nourishing.",
+            "Do 15 gentle squats and 10 wall push-ups to wake up your muscles.",
+            "Swap a late-night snack for a cup of warm milk or soothing tea.",
+            "Give your feet a warm soak after a long day of walking or standing.",
+            "Notice one positive thing your body did for you today and thank it.",
+            "Plan 3 simple, nutritious meals for the upcoming week.",
+            "Sit near a window for 20 minutes to get natural daylight while reading.",
+            "Spend 5 minutes doing calming alternate-nostril breathing.",
+            "Check in with yourself: Are you tired, hungry, thirsty, or actually anxious?"
+        ];
+
+        const POOL_FINANCE = [
+            "Log every single expense you made today, no matter how small.",
+            "Have a complete 'No-Spend Day'—spend zero money on non-essentials.",
+            "Set aside a small amount of money into your savings envelope or account.",
+            "Cancel or review one subscription or recurring expense you rarely use.",
+            "Wait 48 hours before buying something you temporarily want today.",
+            "Calculate how much you spent on snacks/tea last week and spot one easy saving.",
+            "Read one short article explaining compound interest in simple terms.",
+            "Write down your monthly budget categories: Needs, Growth, Savings, Joy.",
+            "Cook at home instead of ordering takeout and save the difference.",
+            "List 3 practical skills you have (or are learning) that could earn income later.",
+            "Compare prices before buying one household or grocery item today.",
+            "Write down one realistic financial savings goal for the next 6 months.",
+            "Learn the difference between an asset and a liability with 3 real examples.",
+            "Check your current savings balance and feel proud of every coin saved.",
+            "Read a beginner's guide to emergency funds and why they bring peace.",
+            "Sort out your wallet or purse and organize loose notes and receipts.",
+            "Reflect on your last impulse purchase: was it a need or a temporary want?",
+            "Research one freelancing or tutoring avenue related to economics, Excel, or English.",
+            "Plan a low-cost, delicious grocery list for the next 5 days.",
+            "Learn what inflation means for your personal savings over 5 years.",
+            "Set aside your 'first 10%' rule mentally for the next money you receive.",
+            "Write down one educational investment (book/course) worth saving up for.",
+            "Watch a 10-minute video on responsible personal finance for students.",
+            "Track your weekly total spending and give yourself one honest takeaway.",
+            "Use what is already in your pantry/fridge to create today's meal.",
+            "Research one basic concept of index funds or responsible long-term investing.",
+            "List 5 free resources online that can replace paid courses for your goals.",
+            "Avoid browsing shopping apps for the entire day.",
+            "Calculate the exact cost of one hour of your study/work investment.",
+            "Put spare change or small notes aside into a 'Future Abroad' jar.",
+            "Review your monthly bills or fixed expenses to plan ahead calmly.",
+            "Learn how credit scores or smart banking habits work.",
+            "Treat yourself to one small, intentional, budget-friendly joy without guilt.",
+            "Write down 3 habits of financially independent people you admire.",
+            "Check if there are any student discounts available for books or software.",
+            "Make your own iced coffee or special drink at home today.",
+            "Do a mid-month check-in on your expense tracker.",
+            "Reflect on what 'financial security' feels like emotionally for you.",
+            "List 3 things you own that you are genuinely grateful for instead of buying new ones.",
+            "Research one scholarship stipend amount to visualize living abroad wisely.",
+            "Separate your wants list into 'Buy Later' and 'Don't Really Need'.",
+            "Read one chapter or summary of a classic personal finance book.",
+            "Write down a simple weekly spending limit and stick to it for 7 days.",
+            "Celebrate a week of tracking your expenses consistently.",
+            "Learn one basic tax-saving or financial literacy term relevant to your country.",
+            "Plan a fun zero-cost weekend activity (park walk, library visit, home movie).",
+            "Estimate how much saving a tiny amount daily adds up to in 1 year.",
+            "Organize all important financial/receipt emails into one folder.",
+            "Ask yourself before spending: 'Does this support the person I'm becoming in 2027?'",
+            "Research one paid internship or remote student role to aim for next semester.",
+            "Do a 5-minute monthly money reflection: what went well and what can improve?",
+            "Commit to packing a water bottle and snack from home before going out today.",
+            "Learn the 50/30/20 budgeting rule and see how it applies to your reality.",
+            "Unsubscribe from 3 promotional store emails that tempt impulse spending.",
+            "Write down your dream savings milestone by December 31, 2027.",
+            "Re-check your 'Need vs. Want' list from earlier this month.",
+            "Review how much you've saved so far this year—progress beats perfection.",
+            "Read an article on smart budgeting while studying abroad.",
+            "Avoid lending money you cannot afford to lose without clear boundaries.",
+            "Appreciate the discipline you are building with every tracked expense.",
+            "Give yourself a small pat on the back for choosing long-term stability over quick thrills."
+        ];
+
+        const POOL_SOLO_JOY = [
+            "Take a photo of something ordinary today that quietly looks beautiful.",
+            "Read one full chapter of a non-textbook book purely for pleasure.",
+            "Cook a new recipe or comfort dish you've never tried before.",
+            "Go to a café, park, or quiet spot completely alone and enjoy your own company.",
+            "Listen to an entire album from start to finish without skipping a track.",
+            "Spend 20 minutes sketching, doodling, coloring, or trying a creative craft.",
+            "Document today with 3 quick photos and a 2-sentence memory caption.",
+            "Learn one random, fascinating fact outside of economics just out of curiosity.",
+            "Declutter one tiny drawer, shelf, or corner of your room.",
+            "Watch a sunset or sunrise intentionally from start to finish.",
+            "Dress up in an outfit that makes you feel confident—just for yourself.",
+            "Spend an afternoon reading at a quiet library or bookstore.",
+            "Create a fresh playlist titled 'Becoming 2027' with inspiring songs.",
+            "Buy yourself a single flower, a nice pen, or a tiny treat.",
+            "Watch a classic movie or documentary you've been meaning to see.",
+            "Write down 10 places in your city or abroad you want to visit someday.",
+            "Take a different walking route today just to notice new details.",
+            "Organize your favorite photos from the past month into a 'Good Days' album.",
+            "Learn 5 words in a completely new language for fun.",
+            "Brew your tea or coffee carefully and drink it slowly by a window.",
+            "Try origami, calligraphy, or neat handwriting practice for 15 minutes.",
+            "Spend 30 minutes outside your room reading, thinking, or people-watching.",
+            "Make a mini vision list of your favorite aesthetics, books, and quotes.",
+            "Bake or make a simple homemade dessert for yourself.",
+            "Watch a TED Talk on creativity, psychology, or human curiosity.",
+            "Light a candle or spray your favorite scent while relaxing tonight.",
+            "Revisit a favorite childhood song, book, or movie for pure nostalgia.",
+            "Go on a solo 'photo walk' to capture 5 shadows, textures, or colors.",
+            "Learn the name of one plant, tree, or bird you see around your neighborhood.",
+            "Rearrange your desk or bedside table for a fresh, cozy vibe.",
+            "Try writing a short poem or 6-word story about your current mood.",
+            "Sit in a park for 20 minutes with zero headphones and just listen.",
+            "Curate a 'To Read in 2027' list of 12 books that genuinely excite you.",
+            "Watch the stars or moon for 10 minutes tonight before bed.",
+            "Create a cute bookmark out of scrap paper for your current book.",
+            "Visit a local market or street you rarely walk through and explore slowly.",
+            "Read a short essay or biography of an inspiring woman or thinker.",
+            "Take a warm, unhurried shower while playing your favorite upbeat music.",
+            "Do a jigsaw puzzle, crossword, or brain-teaser game for 20 minutes.",
+            "Learn how to take better natural-light photos with your phone camera.",
+            "Write down 5 hobbies you've always wanted to try.",
+            "Enjoy a solo breakfast date at home with a plated meal and a good book.",
+            "Listen to a peaceful instrumental playlist while tidying your room.",
+            "Find a funny video or stand-up clip and let yourself laugh out loud.",
+            "Watch a cooking video from a culture you've never tasted before.",
+            "Write down 3 memories from this season you never want to forget.",
+            "Wear your favorite perfume/cologne today even if you're staying home.",
+            "Explore Google Earth and 'walk' through a street in a city you dream of visiting.",
+            "Spend 20 minutes journaling your wildest, most joyful daydreams.",
+            "Paint your nails, style your hair differently, or try a fun new look.",
+            "Read poetry for 15 minutes before going to sleep.",
+            "Make a fancy-looking glass of lemonade or iced tea with garnish.",
+            "Sit outside right after rain (or in cool weather) and breathe in the scent.",
+            "Learn the story behind one famous painting or piece of architecture.",
+            "Give yourself a slow, screen-free Sunday-style morning even on a weekday.",
+            "Write a glowing mini-review of the last book you finished.",
+            "Try photographing the sky at the exact same time for 3 days.",
+            "Put on cozy socks and watch a comforting comfort-show episode.",
+            "Walk into a stationery shop just to admire notebooks and pens.",
+            "Do one thing today that you've been waiting for someone to accompany you to.",
+            "Celebrate how genuinely interesting and full your own company has become."
+        ];
+
+        const POOL_RELATIONSHIPS = [
+            "Send a thoughtful, genuine check-in message to a supportive friend or family member.",
+            "Give someone a specific, heartfelt compliment today without expecting anything back.",
+            "Call a family member or relative you care about just to hear their voice.",
+            "Thank someone who quietly helped you recently—even in a small way.",
+            "Notice who initiates conversations with you this week and invest your energy there.",
+            "Practice active listening in one conversation today without checking your phone.",
+            "Write a short gratitude note (or text) telling a friend why you appreciate them.",
+            "Ask someone how they are *really* doing and listen with patience.",
+            "Spend 20 minutes of uninterrupted quality time with family today.",
+            "Share a funny meme, song, or article with someone who loves that topic.",
+            "Practice stating a preference clearly ('I'd prefer to meet at...') instead of always deferring.",
+            "Celebrate a friend's small win genuinely and warmly.",
+            "Avoid making excuses for someone's repeated neglect—just observe their actions.",
+            "Make a plan to catch up with a friend who brings calm and laughter into your life.",
+            "Send a voice note to a friend instead of a quick text for extra warmth.",
+            "Practice holding your dignity: do not beg for clarity from someone who is vague.",
+            "Smile warmly at a stranger, shopkeeper, or neighbor today.",
+            "Reflect on which 3 relationships in your life feel truly reciprocal.",
+            "Be the kind of listener you always wished you had when you felt ignored.",
+            "Share a meal or cup of tea with someone whose company feels easy and safe.",
+            "Let someone help you with a small task today instead of doing everything alone.",
+            "Forgive a small, unintentional annoyance from someone who genuinely loves you.",
+            "Set a gentle boundary on your time when someone interrupts your study block.",
+            "Send a throwback photo to an old friend with a warm caption.",
+            "Ask a family member about a story from their youth and really listen.",
+            "Notice the relief of investing only where effort is mutual.",
+            "Give someone your full eye contact and warm attention when greeting them.",
+            "Remind yourself: you never have to tolerate disrespect to keep someone around.",
+            "Offer a sincere apology if you snapped or were impatient with someone.",
+            "Write down 3 traits of healthy friendships you want to nurture in 2027.",
+            "Compliment a classmate or peer on their presentation, notes, or effort.",
+            "Check in on someone who has been unusually quiet lately.",
+            "Practice saying 'I need some quiet time tonight' kindly and without guilt.",
+            "Share a homemade snack or fruit with a family member or neighbor.",
+            "Mute the guilt of outgrowing one-sided connections—wish them well silently.",
+            "Tell a parent, sibling, or friend one thing you admire about them.",
+            "Make a new small-talk connection with someone in your class or neighborhood.",
+            "Reflect on how loving someone doesn't mean abandoning your own needs.",
+            "Thank a teacher, mentor, or senior whose advice helped you.",
+            "Stop chasing someone who leaves you guessing—redirect that love to yourself.",
+            "Organize a simple hangout or coffee chat with a trusted friend.",
+            "Practice communicating a need calmly in one sentence without over-apologizing.",
+            "Leave a kind, encouraging comment on a friend's creative work or achievement.",
+            "Notice one person in your life who always shows up—send them a heart or thanks.",
+            "Refuse to participate in gossip today; steer the conversation toward kindness.",
+            "Spend an evening listening to a family member's favorite song or story.",
+            "Remind yourself: reciprocity is the bare minimum, not a luxury.",
+            "Share a book recommendation with someone who might love it.",
+            "Express appreciation to someone for simply being easy to talk to.",
+            "Give a trusted friend a real hug or warm farewell next time you see them.",
+            "Respect someone else's 'no' gracefully, just as you want yours respected.",
+            "Write down one boundary that has made your relationships healthier this year.",
+            "Send a 'thinking of you' message to someone who lives far away.",
+            "Be gentle with someone who is having a rough day—small kindnesses linger.",
+            "Notice how much lighter life feels when you stop begging to be chosen.",
+            "Invite a friend to go for a quiet evening walk with you.",
+            "Thank yourself for learning to love with both softness and strong standards.",
+            "End a conversation graciously if it turns draining or disrespectful.",
+            "Write a short thank-you note to the people who stood by you in 2027.",
+            "Promise yourself: I will never intentionally make anyone feel ignored or small."
+        ];
+
+        // Build exactly 365 unique activities cycling cleanly through all 6 categories
+        function build365Activities() {
+            const pools = {
+                'Emotional': POOL_EMOTIONAL,
+                'Study & Career': POOL_STUDY,
+                'Health': POOL_HEALTH,
+                'Finance': POOL_FINANCE,
+                'Solo Joy': POOL_SOLO_JOY,
+                'Relationships': POOL_RELATIONSHIPS
+            };
+            const order = ['Emotional', 'Study & Career', 'Health', 'Finance', 'Solo Joy', 'Relationships'];
+            const idx = { 'Emotional': 0, 'Study & Career': 0, 'Health': 0, 'Finance': 0, 'Solo Joy': 0, 'Relationships': 0 };
+
+            const list = [];
+            let dayNum = 1;
+
+            for (let m = 0; m < MONTHS_2027.length; m++) {
+                const month = MONTHS_2027[m];
+                for (let d = 1; d <= month.days; d++) {
+                    // Pick category in balanced rotation
+                    let cat = order[(dayNum - 1) % order.length];
+                    // If pool exhausted, fall back to any pool with remaining items
+                    if (idx[cat] >= pools[cat].length) {
+                        cat = order.find(c => idx[c] < pools[c].length) || 'Emotional';
+                    }
+                    const text = pools[cat][idx[cat] % pools[cat].length];
+                    idx[cat]++;
+
+                    list.push({
+                        day: dayNum,
+                        monthIndex: m,
+                        monthName: month.name,
+                        dayOfMonth: d,
+                        dateLabel: `${month.name} ${d}, 2027`,
+                        category: cat,
+                        text: text
+                    });
+                    dayNum++;
+                }
+            }
+            return list;
+        }
+
+        const ALL_365_ACTIVITIES = build365Activities();
+        let dayStates = getSavedArray(STORAGE_KEY_DAYS, 365);
+
+        // Determine current day of 2027 (defaults to Day 1 if not in 2027)
+        function getTodayDayNumber() {
+            const now = new Date();
+            if (now.getFullYear() === 2027) {
+                const start = new Date(2027, 0, 1);
+                const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+                return Math.min(365, Math.max(1, diff + 1));
+            }
+            return 1;
+        }
+
+        let spotlightDay = getTodayDayNumber();
+        let activeMonth = -1; // -1 = All
+        let activeCategory = 'All';
+        let searchQuery = '';
+
+        // Render Spotlight Card
+        function renderSpotlight() {
+            const item = ALL_365_ACTIVITIES[spotlightDay - 1];
+            const isDone = dayStates[spotlightDay - 1];
+            const isToday = spotlightDay === getTodayDayNumber();
+
+            document.getElementById('spotlight-badge').textContent = isToday ? "Today's Activity" : `Spotlight • Day ${item.day}`;
+            document.getElementById('spotlight-date').textContent = `Day ${item.day} • ${item.dateLabel}`;
+            const catEl = document.getElementById('spotlight-cat');
+            catEl.textContent = item.category;
+            catEl.className = `px-2.5 py-0.5 rounded-full text-xs font-medium ${CATEGORY_STYLES[item.category] || 'bg-sage-light text-sage'}`;
+            document.getElementById('spotlight-text').textContent = item.text;
+
+            const btn = document.getElementById('spotlight-complete-btn');
+            if (isDone) {
+                btn.textContent = '✓ Completed';
+                btn.className = 'px-5 py-2.5 rounded-full bg-sage text-alabaster text-xs sm:text-sm font-medium hover:bg-sage/90 transition-colors whitespace-nowrap';
+            } else {
+                btn.textContent = 'Mark Complete';
+                btn.className = 'px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs sm:text-sm font-medium hover:bg-charcoal/90 transition-colors whitespace-nowrap';
+            }
+        }
+
+        function toggleSpotlightComplete() {
+            toggleDay(spotlightDay);
+        }
+
+        function jumpToDay1() {
+            spotlightDay = 1;
+            renderSpotlight();
+        }
+
+        function jumpToRandomDay() {
+            spotlightDay = Math.floor(Math.random() * 365) + 1;
+            renderSpotlight();
+        }
+
+        // Render Month Filter Tabs
+        function renderMonthFilters() {
+            const container = document.getElementById('month-filters');
+            container.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.textContent = 'All';
+            allBtn.className = `px-3 py-1.5 rounded-full text-xs font-medium transition-colors shrink-0 ${
+                activeMonth === -1 ? 'bg-charcoal text-alabaster' : 'bg-white border border-subtle text-muted hover:text-charcoal'
+            }`;
+            allBtn.onclick = () => { activeMonth = -1; renderMonthFilters(); renderActivities(); };
+            container.appendChild(allBtn);
+
+            MONTHS_2027.forEach((m, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = m.name;
+                btn.className = `px-3 py-1.5 rounded-full text-xs font-medium transition-colors shrink-0 ${
+                    activeMonth === idx ? 'bg-charcoal text-alabaster' : 'bg-white border border-subtle text-muted hover:text-charcoal'
+                }`;
+                btn.onclick = () => { activeMonth = idx; renderMonthFilters(); renderActivities(); };
+                container.appendChild(btn);
+            });
+        }
+
+        // Render Category Filter Chips
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = cat;
+                btn.className = `px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border ${
+                    activeCategory === cat
+                        ? 'bg-sage text-alabaster border-sage'
+                        : 'bg-white border-subtle text-muted hover:border-sage hover:text-charcoal'
+                }`;
+                btn.onclick = () => { activeCategory = cat; renderCategoryFilters(); renderActivities(); };
+                container.appendChild(btn);
+            });
+        }
+
+        function handleActivitySearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderActivities();
+        }
+
+        function resetActivityFilters() {
+            activeMonth = -1;
+            activeCategory = 'All';
+            searchQuery = '';
+            document.getElementById('activity-search').value = '';
+            renderMonthFilters();
+            renderCategoryFilters();
+            renderActivities();
+        }
+
+        // Toggle single day complete
+        function toggleDay(dayNumber) {
+            const idx = dayNumber - 1;
+            dayStates[idx] = !dayStates[idx];
+            try {
+                localStorage.setItem(STORAGE_KEY_DAYS, JSON.stringify(dayStates));
+            } catch (e) {}
+            updateDaysProgress();
+            renderSpotlight();
+            renderActivities();
+        }
+
+        // Update 365 progress bar
+        function updateDaysProgress() {
+            const doneCount = dayStates.filter(Boolean).length;
+            const pct = Math.round((doneCount / 365) * 100);
+            document.getElementById('days-counter').textContent = `${doneCount} / 365 days completed`;
+            document.getElementById('days-progress').style.width = `${pct}%`;
+        }
+
+        // Render filtered activity grid
+        function renderActivities() {
+            const grid = document.getElementById('activities-grid');
+            const filtered = ALL_365_ACTIVITIES.filter(item => {
+                if (activeMonth !== -1 && item.monthIndex !== activeMonth) return false;
+                if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+                if (searchQuery) {
+                    const haystack = `day ${item.day} ${item.dateLabel} ${item.category} ${item.text}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('filtered-count').textContent =
+                `Showing ${filtered.length} ${filtered.length === 1 ? 'activity' : 'activities'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm italic">No activities match your current filter. Try clearing the search or choosing another month.</div>`;
+                return;
+            }
+
+            grid.innerHTML = '';
+            filtered.forEach(item => {
+                const isDone = dayStates[item.day - 1];
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `activity-card text-left p-4 rounded-2xl bg-white border border-subtle shadow-sm flex flex-col justify-between gap-3 focus:outline-none ${isDone ? 'done' : ''}`;
+                card.onclick = () => toggleDay(item.day);
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 w-full">
+                        <div>
+                            <span class="text-[11px] font-medium text-muted uppercase tracking-wider">Day ${item.day} &bull; ${item.monthName} ${item.dayOfMonth}</span>
+                            <div class="mt-1">
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium ${CATEGORY_STYLES[item.category] || 'bg-sage-light text-sage'}">${item.category}</span>
+                            </div>
+                        </div>
+                        <span class="activity-check shrink-0 w-5 h-5 rounded-full border-2 border-subtle flex items-center justify-center mt-0.5">
+                            ${isDone ? '<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                        </span>
+                    </div>
+                    <p class="activity-text text-sm text-charcoal/90 font-light leading-relaxed">
+                        ${item.text}
+                    </p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPromises();
+            renderMilestones();
+            updateDaysProgress();
+            renderSpotlight();
+            renderMonthFilters();
+            renderCategoryFilters();
+            renderActivities();
+            initScrollAnimations();
+        });
+    </script>
+</body>
+</html>
